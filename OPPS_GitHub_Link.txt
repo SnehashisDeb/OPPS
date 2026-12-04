@@ -1,0 +1,6 @@
+Project Name: Online Programming Practice System
+
+Project Acronym: OPPS
+
+GitHub Repository:
+https://github.com/SnehashisDeb/OPPS
