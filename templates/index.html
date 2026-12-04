@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPPS - Online Programming Practice System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h2>OPPS</h2>
+        <span>Online Programming Practice System</span>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Welcome to OPPS</h1>
+            <p>Practice programming. Write code. Improve your skills.</p>
+
+            <div class="languages">
+                <span>C</span>
+                <span>C++</span>
+                <span>Python</span>
+            </div>
+
+           <a href="{{ url_for('register') }}" class="btn">Get Started</a>
+            <p id="message"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>OPPS Mini Project | 2026</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

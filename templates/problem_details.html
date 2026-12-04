@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPPS - {{ problem["title"] }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="hero">
+        <h1>{{ problem["title"] }}</h1>
+
+        <h3>Difficulty: {{ problem["difficulty"] }}</h3>
+
+        <h2>Problem Description</h2>
+        <p>{{ problem["description"] }}</p>
+
+        <h2>Constraints</h2>
+        <p>{{ problem["constraints"] or "No constraints specified." }}</p>
+
+        <h2>Sample Test Cases</h2>
+
+        {% if sample_cases %}
+            {% for test in sample_cases %}
+                <section>
+                    <h3>Sample {{ loop.index }}</h3>
+
+                    <p><strong>Input:</strong></p>
+                    <pre>{{ test["input"] }}</pre>
+
+                    <p><strong>Expected Output:</strong></p>
+                    <pre>{{ test["expected_output"] }}</pre>
+                </section>
+            {% endfor %}
+        {% else %}
+            <p>No sample test cases have been added yet.</p>
+        {% endif %}
+<p>
+    <a href="{{ url_for('code_editor', problem_id=problem['problem_id']) }}">
+        <button type="button">Open Code Editor</button>
+    </a>
+</p>
+        <p>
+            <a href="{{ url_for('student_problems') }}">
+                Back to Problems
+            </a>
+        </p>
+    </main>
+</body>
+</html>

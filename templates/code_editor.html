@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OPPS - Code Editor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .editor-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .editor-container textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 15px;
+            margin-top: 8px;
+        }
+
+        #source_code {
+            min-height: 300px;
+            background: #172033;
+            color: white;
+        }
+
+        #custom_input {
+            min-height: 100px;
+        }
+
+        #output {
+            min-height: 100px;
+            background: #f1f1f1;
+            color: #222;
+            white-space: pre-wrap;
+            padding: 12px;
+            border-radius: 5px;
+        }
+
+        .editor-container select,
+        .editor-container button {
+            padding: 10px;
+            margin: 8px 5px 8px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="editor-container">
+
+        <h1>{{ problem["title"] }}</h1>
+
+        <p>Difficulty: {{ problem["difficulty"] }}</p>
+        <p>{{ problem["description"] }}</p>
+
+        <hr>
+
+        <h2>Online Code Editor</h2>
+
+        <label for="language">Select Programming Language:</label>
+
+        <select id="language">
+            <option value="c">C</option>
+            <option value="cpp">C++</option>
+            <option value="python">Python</option>
+        </select>
+
+        <h3>Write Your Code</h3>
+
+        <textarea
+            id="source_code"
+            spellcheck="false"
+            placeholder="Write your program here..."
+        ></textarea>
+
+        <h3>Custom Input</h3>
+
+        <textarea
+            id="custom_input"
+            placeholder="Enter your input here..."
+        ></textarea>
+
+        <br>
+
+        <button type="button" onclick="runCode()">
+            Run Code
+        </button>
+
+        <button type="button" onclick="submitCode()">
+            Submit Code
+        </button>
+
+        <button type="button" onclick="clearEditor()">
+            Clear Editor
+        </button>
+
+        <h3>Execution Result</h3>
+
+        <pre id="output">Your execution result will appear here.</pre>
+
+        <p>
+            <a href="{{ url_for('problem_details', problem_id=problem['problem_id']) }}">
+                Back to Problem
+            </a>
+        </p>
+
+    </main>
+
+    <script>
+        const csrfToken = document.querySelector(
+            'meta[name="csrf-token"]'
+        ).getAttribute("content");
+
+        async function runCode() {
+
+            const language = document.getElementById("language").value;
+            const sourceCode = document.getElementById("source_code").value;
+            const customInput = document.getElementById("custom_input").value;
+            const output = document.getElementById("output");
+
+            if (!sourceCode.trim()) {
+                output.textContent = "Please enter your code first.";
+                return;
+            }
+
+            output.textContent = "Running your code...";
+
+            try {
+                const response = await fetch("/api/run", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": csrfToken
+                    },
+                    body: JSON.stringify({
+                        language: language,
+                        source_code: sourceCode,
+                        custom_input: customInput
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    output.textContent =
+                        result.message || result.error || "Execution failed.";
+                    return;
+                }
+
+                let display = "Verdict: " + result.status + "\n\n";
+
+                if (result.compile_output) {
+                    display += "Compilation Output:\n";
+                    display += result.compile_output + "\n\n";
+                }
+
+                if (result.error) {
+                    display += "Runtime Error:\n";
+                    display += result.error + "\n\n";
+                }
+
+                if (result.output) {
+                    display += "Program Output:\n";
+                    display += result.output + "\n\n";
+                }
+
+                if (!result.output && !result.error && !result.compile_output) {
+                    display += "No output produced.\n\n";
+                }
+
+                display += "Execution Time: " +
+                    (result.time ?? "N/A") + " seconds\n";
+
+                display += "Memory Used: " +
+                    (result.memory ?? "N/A") + " KB";
+
+                output.textContent = display;
+
+            } catch (error) {
+                output.textContent =
+                    "Unable to connect to the execution service. Please try again.";
+
+                console.error(error);
+            }
+        }
+
+
+        async function submitCode() {
+
+            const language = document.getElementById("language").value;
+            const sourceCode = document.getElementById("source_code").value;
+            const output = document.getElementById("output");
+
+            if (!sourceCode.trim()) {
+                output.textContent = "Please enter your code first.";
+                return;
+            }
+
+            output.textContent = "Submitting your solution...";
+
+            try {
+                const response = await fetch(
+                    "{{ url_for('submit_code_route', problem_id=problem['problem_id']) }}",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRFToken": csrfToken
+                        },
+                        body: JSON.stringify({
+                            language: language,
+                            source_code: sourceCode
+                        })
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    output.textContent =
+                        result.message || result.error || "Submission failed.";
+                    return;
+                }
+
+                let display =
+                    "Submission Verdict: " + result.verdict + "\n\n";
+
+                display += "Total Test Cases: " + result.total + "\n";
+                display += "Executed: " + result.executed + "\n";
+                display += "Passed: " + result.passed + "\n";
+                display += "Failed: " + result.failed;
+
+                output.textContent = display;
+
+            } catch (error) {
+                output.textContent =
+                    "Unable to submit code. Please try again.";
+
+                console.error(error);
+            }
+        }
+
+
+        function clearEditor() {
+            document.getElementById("source_code").value = "";
+            document.getElementById("custom_input").value = "";
+
+            document.getElementById("output").textContent =
+                "Your execution result will appear here.";
+        }
+    </script>
+</body>
+</html>

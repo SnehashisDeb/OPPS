@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPPS - Programming Problems</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="hero">
+        <h1>Programming Problems</h1>
+        <p>Choose a problem and start practising.</p>
+
+        {% if problems %}
+            {% for problem in problems %}
+                <section>
+                    <h2>{{ problem["title"] }}</h2>
+
+                    <p>Difficulty: {{ problem["difficulty"] }}</p>
+
+                    <p>{{ problem["description"] }}</p>
+
+                    <a href="{{ url_for('problem_details', problem_id=problem['problem_id']) }}">
+                        <button type="button">View Problem</button>
+                    </a>
+                </section>
+                <hr>
+            {% endfor %}
+        {% else %}
+            <p>No programming problems are available yet.</p>
+        {% endif %}
+
+        <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+    </main>
+</body>
+</html>

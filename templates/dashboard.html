@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPPS - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="hero">
+        <h1>Welcome, {{ name }}!</h1>
+
+        <p>You have successfully logged in to OPPS.</p>
+        <p>Account role: {{ role }}</p>
+
+        <h2>Your Programming Practice Dashboard</h2>
+        <p>
+    <a href="{{ url_for('student_problems') }}">
+        <button type="button">Browse Programming Problems</button>
+    </a>
+</p>
+        <p>Supported languages: C, C++ and Python</p>
+
+        <a href="{{ url_for('logout') }}">
+            <button type="button">Logout</button>
+        </a>
+    </main>
+
+    <p>
+    <a href="{{ url_for('submission_history') }}">
+        <button type="button">
+            My Submission History
+        </button>
+    </a>
+</p>
+
+<hr>
+
+<h2>Student Activities</h2>
+
+<div class="dashboard-links">
+
+    <a href="{{ url_for('student_problems') }}">
+        <button type="button">Browse Problems</button>
+    </a>
+
+    <a href="{{ url_for('submission_history') }}">
+        <button type="button">My Submission History</button>
+    </a>
+
+    <a href="{{ url_for('logout') }}">
+        <button type="button">Logout</button>
+    </a>
+
+</div>
+
+.dashboard-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.dashboard-links a {
+    text-decoration: none;
+}
+
+.dashboard-links button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.dashboard-links button:hover {
+    background: #1d4ed8;
+}
+</body>
+</html>

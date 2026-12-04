@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPPS - Manage Test Cases</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="hero">
+        <h1>Manage Test Cases</h1>
+
+        <h2>{{ problem["title"] }}</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <p>
+            <a href="{{ url_for('add_test_case_route', problem_id=problem['problem_id']) }}">
+                <button type="button">Add Test Case</button>
+            </a>
+        </p>
+
+        {% if test_cases %}
+            {% for test in test_cases %}
+                <section>
+                    <h3>Test Case {{ loop.index }}</h3>
+
+                    {% if test["is_sample"] == 1 %}
+                        <p><strong>Type:</strong> Sample</p>
+                    {% else %}
+                        <p><strong>Type:</strong> Hidden</p>
+                    {% endif %}
+
+                    <p><strong>Input:</strong></p>
+                    <pre>{{ test["input"] }}</pre>
+
+                    <p><strong>Expected Output:</strong></p>
+                    <pre>{{ test["expected_output"] }}</pre>
+
+                    <form method="POST"
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                          action="{{ url_for('delete_test_case_route', test_id=test['test_id']) }}"
+                          onsubmit="return confirm('Delete this test case?');">
+                        <button type="submit">Delete Test Case</button>
+                    </form>
+                </section>
+                <hr>
+            {% endfor %}
+        {% else %}
+            <p>No test cases have been added yet.</p>
+        {% endif %}
+
+        <p>
+            <a href="{{ url_for('admin_problems') }}">
+                Back to Problems
+            </a>
+        </p>
+    </main>
+</body>
+</html>

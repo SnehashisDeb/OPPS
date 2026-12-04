@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPPS - {{ page_title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="hero">
+        <h1>{{ page_title }}</h1>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input
+                type="text"
+                name="title"
+                placeholder="Problem Title"
+                value="{{ problem['title'] if problem else '' }}"
+                required
+            >
+            <br><br>
+
+            <textarea
+                name="description"
+                placeholder="Write the problem description"
+                required
+            >{{ problem['description'] if problem else '' }}</textarea>
+            <br><br>
+
+            <label for="difficulty">Difficulty:</label>
+
+            <select name="difficulty" id="difficulty" required>
+                <option value="">Select difficulty</option>
+
+                {% for level in ["Easy", "Medium", "Hard"] %}
+                    <option value="{{ level }}"
+                        {% if problem and problem['difficulty'] == level %}selected{% endif %}>
+                        {{ level }}
+                    </option>
+                {% endfor %}
+            </select>
+            <br><br>
+
+            <textarea
+                name="constraints"
+                placeholder="Enter problem constraints (optional)"
+            >{{ problem['constraints'] if problem else '' }}</textarea>
+            <br><br>
+
+            <button type="submit">Save Problem</button>
+        </form>
+
+        <p>
+            <a href="{{ url_for('admin_problems') }}">Back to Problems</a>
+        </p>
+    </main>
+</body>
+</html>

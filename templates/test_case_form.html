@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPPS - Add Test Case</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="hero">
+        <h1>Add Test Case</h1>
+
+        <h2>{{ problem["title"] }}</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="input">Input:</label>
+            <br>
+            <textarea
+                name="input"
+                id="input"
+                placeholder="Enter test case input"
+                required
+            ></textarea>
+            <br><br>
+
+            <label for="expected_output">Expected Output:</label>
+            <br>
+            <textarea
+                name="expected_output"
+                id="expected_output"
+                placeholder="Enter expected output"
+                required
+            ></textarea>
+            <br><br>
+
+            <label for="case_type">Test Case Type:</label>
+
+            <select name="case_type" id="case_type" required>
+                <option value="">Select type</option>
+                <option value="sample">Sample (Visible to students)</option>
+                <option value="hidden">Hidden (Used for evaluation)</option>
+            </select>
+            <br><br>
+
+            <button type="submit">Save Test Case</button>
+        </form>
+
+        <p>
+            <a href="{{ url_for('admin_test_cases', problem_id=problem['problem_id']) }}">
+                Back to Test Cases
+            </a>
+        </p>
+    </main>
+</body>
+</html>

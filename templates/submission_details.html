@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submission Details - OPPS</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        h1, h2 {
+            color: #222;
+        }
+
+        .details {
+            line-height: 2;
+        }
+
+        pre {
+            background: #222;
+            color: white;
+            padding: 15px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #222;
+            color: white;
+        }
+
+        .accepted {
+            color: green;
+            font-weight: bold;
+        }
+
+        .failed {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Submission Details</h1>
+
+    <div class="details">
+
+        <p>
+            <strong>Submission ID:</strong>
+            {{ submission['submission_id'] }}
+        </p>
+
+        <p>
+            <strong>Problem:</strong>
+            {{ submission['problem_title'] }}
+        </p>
+
+        <p>
+            <strong>Language:</strong>
+            {{ submission['language'] }}
+        </p>
+
+        <p>
+            <strong>Verdict:</strong>
+            {% if submission['verdict'] == 'Accepted' %}
+                <span class="accepted">
+                    {{ submission['verdict'] }}
+                </span>
+            {% else %}
+                <span class="failed">
+                    {{ submission['verdict'] }}
+                </span>
+            {% endif %}
+        </p>
+
+        <p>
+            <strong>Date and Time:</strong>
+            {{ submission['created_at'] }}
+        </p>
+
+    </div>
+
+    <h2>Submitted Source Code</h2>
+
+    <pre>{{ submission['source_code'] }}</pre>
+
+    <h2>Test Case Results</h2>
+
+    {% if results %}
+
+    <table>
+
+        <tr>
+            <th>Test Case ID</th>
+            <th>Status</th>
+        </tr>
+
+        {% for result in results %}
+
+        <tr>
+            <td>{{ result['test_id'] }}</td>
+
+            <td>
+                {% if result['status'] == 'Accepted' %}
+                    <span class="accepted">
+                        {{ result['status'] }}
+                    </span>
+                {% else %}
+                    <span class="failed">
+                        {{ result['status'] }}
+                    </span>
+                {% endif %}
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p>No individual test-case results available.</p>
+
+    {% endif %}
+
+    <p>
+        <a href="{{ url_for('submission_history') }}">
+            Back to Submission History
+        </a>
+    </p>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPPS - Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="hero">
+        <h1>Admin Dashboard</h1>
+
+        <h2>Welcome, {{ name }}!</h2>
+
+        <p>You are logged in as an OPPS administrator.</p>
+
+        <h3>Admin Controls</h3>
+        <p>
+    <a href="{{ url_for('admin_problems') }}">
+        <button type="button">Manage Programming Problems</button>
+    </a>
+</p>
+
+        <p>Manage programming problems</p>
+        <p>View and manage the problem database</p>
+        <p>Monitor student submissions</p>
+
+        <a href="{{ url_for('logout') }}">
+            <button type="button">Logout</button>
+        </a>
+    </main>
+
+    <hr>
+
+<h2>Admin Activities</h2>
+
+<div class="dashboard-links">
+
+    <a href="{{ url_for('admin_problems') }}">
+        <button type="button">Manage Programming Problems</button>
+    </a>
+
+    <a href="{{ url_for('logout') }}">
+        <button type="button">Logout</button>
+    </a>
+
+</div>
+
+.dashboard-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.dashboard-links a {
+    text-decoration: none;
+}
+
+.dashboard-links button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.dashboard-links button:hover {
+    background: #1d4ed8;
+}
+</body>
+</html>
