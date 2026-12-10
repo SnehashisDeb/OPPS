@@ -1,4 +1,7 @@
 
+import sqlite3
+
+
 from database import get_db_connection
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -20,7 +23,7 @@ def create_user(name, email, password):
         connection.commit()
         return True
 
-    except Exception:
+    except sqlite3.IntegrityError:
         return False
 
     finally:

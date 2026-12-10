@@ -1,6 +1,8 @@
 
 import time
 from pathlib import Path
+from config import Config
+from database import init_db
 
 from flask import (
     Flask,
@@ -70,7 +72,7 @@ app.config.update(
 csrf = CSRFProtect(app)
 register_error_handlers(app)
 
-
+init_db()
 # --------------------------------------------------
 # HELPER FUNCTIONS
 # --------------------------------------------------
